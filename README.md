@@ -1,12 +1,31 @@
 # opencode-brightdata
 
-OpenCode plugin for [Bright Data](https://brightdata.com) — gives your AI agent reliable web scraping, search, and structured data extraction from 40+ platforms via the [Bright Data CLI](https://github.com/nichochar/brightdata-cli).
+OpenCode plugin for [Bright Data](https://brightdata.com) — gives your AI agent reliable web scraping, search, and structured data extraction from 40+ platforms via the [Bright Data CLI](https://github.com/brightdata/cli).
 
 **Free tier: 5,000 requests/month** across all commands - search, scrape, pipelines, and more. No credit card required.
 
 ## Installation
 
-Add the plugin to your `opencode.json` (or global `~/.config/opencode/opencode.json`):
+The plugin works with OpenCode 2 and with OpenCode 1.4 or later.
+
+**OpenCode 2**
+
+```bash
+opencode plugin add @brightdata/opencode-brightdata
+```
+
+Or add it to your `opencode.json` (or global `~/.config/opencode/opencode.json`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["@brightdata/opencode-brightdata"]
+}
+```
+
+**OpenCode 1.x**
+
+OpenCode 1 uses the `plugin` key instead:
 
 ```json
 {
@@ -58,8 +77,8 @@ All output is written to a `.brightdata/` directory to avoid flooding context.
 
 ## Links
 
-- [Bright Data CLI Documentation](https://docs.brightdata.com/toolkits/brightdata-cli)
-- [Bright Data CLI GitHub](https://github.com/nichochar/brightdata-cli)
+- [Bright Data CLI Documentation](https://docs.brightdata.com/products/cli/overview)
+- [Bright Data CLI GitHub](https://github.com/brightdata/cli)
 - [OpenCode Plugin Docs](https://opencode.ai/docs/plugins)
 
 ## License
