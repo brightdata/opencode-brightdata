@@ -1,7 +1,7 @@
 {
   "name": "@brightdata/opencode-brightdata",
-  "version": "1.1.1",
-  "description": "Bright Data plugin for OpenCode - web scraping, search, structured data extraction from 40+ platforms via the Bright Data CLI",
+  "version": "1.1.2",
+  "description": "Bright Data plugin for OpenCode - web scraping, search, and structured data from 1,200+ sites via the Bright Data CLI",
   "type": "module",
   "main": "index.ts",
   "files": [
