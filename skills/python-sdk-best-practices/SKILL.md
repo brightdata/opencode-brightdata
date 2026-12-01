@@ -147,7 +147,7 @@ async with BrightDataClient() as client:
     fb_reels    = await client.scrape.facebook.reels(url="https://facebook.com/reel/...")
 
     # YouTube
-    yt_profile  = await client.scrape.youtube.profiles(url="https://youtube.com/@channel")
+    yt_channel  = await client.scrape.youtube.channels(url="https://youtube.com/@channel")
     yt_video    = await client.scrape.youtube.videos(url="https://youtube.com/watch?v=...")
     yt_comments = await client.scrape.youtube.comments(url="https://youtube.com/watch?v=...")
 
@@ -167,25 +167,24 @@ async with BrightDataClient() as client:
 
 ### Pattern 3: Search Discovery (keyword-based)
 
-Find content by keyword instead of URL:
+Find content by keyword, name, or profile instead of a known URL. These methods live under `client.search.<platform>`, not `client.scrape`:
 
 ```python
 async with BrightDataClient() as client:
     # Amazon product search
-    results = await client.scrape.amazon.products_search(keyword="wireless headphones")
+    results = await client.search.amazon.products(keyword="wireless headphones")
 
     # LinkedIn searches
-    profiles = await client.scrape.linkedin.profiles_search(keyword="data engineer", location="San Francisco")
-    jobs     = await client.scrape.linkedin.jobs_search(keyword="python developer", location="New York")
-    companies = await client.scrape.linkedin.companies_search(keyword="AI startup")
+    profiles = await client.search.linkedin.profiles(first_name="Jane", last_name="Doe")
+    jobs     = await client.search.linkedin.jobs(keyword="python developer", location="New York")
 
-    # Instagram search
-    ig_profiles = await client.scrape.instagram.profiles_search(user_name="photography")
-    ig_posts    = await client.scrape.instagram.posts_search(url="https://instagram.com/user", num_of_posts=20)
-    ig_reels    = await client.scrape.instagram.reels_search(url="https://instagram.com/user", num_of_posts=10)
+    # Instagram
+    ig_profiles = await client.search.instagram.profiles(user_name="photography")
+    ig_posts    = await client.search.instagram.posts(url="https://instagram.com/user", num_of_posts=20)
+    ig_reels    = await client.search.instagram.reels(url="https://instagram.com/user", num_of_posts=10)
 
     # YouTube search
-    videos = await client.scrape.youtube.videos_search(keyword="python tutorial", num_of_videos=10)
+    videos = await client.search.youtube.videos_by_keyword(keyword="python tutorial", num_of_posts=10)
 ```
 
 ### Pattern 4: SERP (Search Engine Results)

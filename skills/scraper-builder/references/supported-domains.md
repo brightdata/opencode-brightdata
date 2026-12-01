@@ -2,7 +2,7 @@
 
 Check this list before writing any custom scraping code. If the target domain is listed here, use the Web Scraper API or Python SDK platform-specific scraper instead of building a custom solution.
 
-**This list is a curated subset.** Bright Data supports 100+ domains with pre-built scrapers. The tables below cover the most common ones, but the full list is dynamic and grows regularly. If you don't see a domain here, **always check the live dataset list** before falling back to a custom scraper.
+**This list is a curated subset.** Bright Data has pre-built scrapers for over a thousand sites. The tables below cover the most common ones, but the full list is dynamic and grows regularly. If you don't see a domain here, **always check the live dataset list** before falling back to a custom scraper.
 
 ---
 
@@ -97,7 +97,6 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 | Zillow | Yes | Shell: `datasets.sh zillow_properties_listing` |
 | Booking.com | Yes | Shell: `datasets.sh booking_hotel_listings` |
 | Yahoo Finance | Yes | Shell: `datasets.sh yahoo_finance_business` |
-| Reuters | Yes | Shell: `datasets.sh reuter_news` |
 | GitHub | Yes | Shell: `datasets.sh github_repository_file` |
 | Any other site | No | Use Web Unlocker or Browser API (custom scraper) |
 
@@ -112,7 +111,7 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 | Product details | `datasets.sh amazon_product <url>` | `client.scrape.amazon.products(url=...)` | `gd_l7q7dkf244hwjntr0` |
 | Product reviews | `datasets.sh amazon_product_reviews <url>` | `client.scrape.amazon.reviews(url=...)` | — |
 | Seller info | — | `client.scrape.amazon.sellers(url=...)` | — |
-| Product search | `datasets.sh amazon_product_search <keyword> <domain>` | `client.scrape.amazon.products_search(keyword=...)` | — |
+| Product search | `datasets.sh amazon_product_search <keyword> <domain>` | `client.search.amazon.products(keyword=...)` | — |
 
 **Amazon-specific tips:**
 - Use `x-unblock-zipcode` header with Web Unlocker to get location-specific pricing
@@ -154,8 +153,8 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 | Posts | `datasets.sh instagram_posts <url>` | `client.scrape.instagram.posts(url=...)` |
 | Reels | `datasets.sh instagram_reels <url>` | `client.scrape.instagram.reels(url=...)` |
 | Comments | `datasets.sh instagram_comments <url>` | `client.scrape.instagram.comments(url=...)` |
-| Profile search | — | `client.scrape.instagram.profiles_search(user_name=...)` |
-| Posts by user | — | `client.scrape.instagram.posts_search(url=..., num_of_posts=20)` |
+| Profile search | — | `client.search.instagram.profiles(user_name=...)` |
+| Posts by user | — | `client.search.instagram.posts(url=..., num_of_posts=20)` |
 
 ### Facebook
 
@@ -182,10 +181,10 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 
 | Data Type | Shell Command | Python SDK |
 |-----------|--------------|------------|
-| Channel | `datasets.sh youtube_profiles <url>` | `client.scrape.youtube.profiles(url=...)` |
+| Channel | `datasets.sh youtube_profiles <url>` | `client.scrape.youtube.channels(url=...)` |
 | Videos | `datasets.sh youtube_videos <url>` | `client.scrape.youtube.videos(url=...)` |
 | Comments | `datasets.sh youtube_comments <url> [num]` | `client.scrape.youtube.comments(url=...)` |
-| Video search | — | `client.scrape.youtube.videos_search(keyword=..., num_of_videos=10)` |
+| Video search | — | `client.search.youtube.videos_by_keyword(keyword=..., num_of_posts=10)` |
 
 ### Twitter/X
 
@@ -211,9 +210,8 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 | Company profile | `datasets.sh linkedin_company_profile <url>` | `client.scrape.linkedin.companies(url=...)` |
 | Job listings | `datasets.sh linkedin_job_listings <url>` | — |
 | Posts | `datasets.sh linkedin_posts <url>` | `client.scrape.linkedin.posts(url=...)` |
-| People search | `datasets.sh linkedin_people_search <url> <first> <last>` | `client.scrape.linkedin.profiles_search(keyword=..., location=...)` |
-| Job search | — | `client.scrape.linkedin.jobs_search(keyword=..., location=...)` |
-| Company search | — | `client.scrape.linkedin.companies_search(keyword=...)` |
+| People search | `datasets.sh linkedin_people_search <url> <first> <last>` | `client.search.linkedin.profiles(first_name=..., last_name=...)` |
+| Job search | — | `client.search.linkedin.jobs(keyword=..., location=...)` |
 
 ### Other Business
 
@@ -231,7 +229,6 @@ This file lists all available documentation pages. Use it to discover scraper-sp
 | Zillow | Property listings | `datasets.sh zillow_properties_listing <url>` |
 | Booking.com | Hotel listings | `datasets.sh booking_hotel_listings <url>` |
 | Yahoo Finance | Company/stock data | `datasets.sh yahoo_finance_business <url>` |
-| Reuters | News articles | `datasets.sh reuter_news <url>` |
 | GitHub | Repository files | `datasets.sh github_repository_file <url>` |
 | Google Maps | Business reviews | `datasets.sh google_maps_reviews <url> [days]` |
 | Google Play | App details | `datasets.sh google_play_store <url>` |

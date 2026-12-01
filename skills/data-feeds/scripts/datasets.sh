@@ -45,7 +45,6 @@ declare -A DATASETS=(
     ["google_shopping"]="gd_ltppk50q18kdw67omz"
     ["google_play_store"]="gd_lsk382l8xei8vzm4u"
     ["apple_app_store"]="gd_lsk9ki3u2iishmwrui"
-    ["reuter_news"]="gd_lyptx9h74wtlvpnfu"
     ["github_repository_file"]="gd_lyrexgxc24b3d4imjt"
     ["yahoo_finance_business"]="gd_lmrpz3vxmz972ghd7"
     ["zillow_properties_listing"]="gd_lfqkr8wm13ixtbd8f5"
@@ -110,7 +109,6 @@ if [ -z "$DATASET_TYPE" ]; then
     echo "" >&2
     echo "OTHER:" >&2
     echo "  apple_app_store <url>             - Apple App Store app" >&2
-    echo "  reuter_news <url>                 - Reuters news article" >&2
     echo "  github_repository_file <url>      - GitHub repository file" >&2
     echo "  yahoo_finance_business <url>      - Yahoo Finance business" >&2
     echo "  zillow_properties_listing <url>   - Zillow property listing" >&2

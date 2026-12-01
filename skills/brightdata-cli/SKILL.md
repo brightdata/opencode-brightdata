@@ -1,6 +1,6 @@
 ---
 name: brightdata-cli
-description: Guide for using the Bright Data CLI (`brightdata` / `bdata`) to scrape websites, search the web, extract structured data from 40+ platforms, manage proxy zones, and check account budget. Use this skill whenever the user wants to scrape a URL, search Google/Bing/Yandex, extract data from Amazon/LinkedIn/Instagram/TikTok/YouTube/Reddit or any other platform, check their Bright Data balance or zones, or do anything involving web data collection from the terminal. Also trigger when the user mentions brightdata, bdata, web scraping CLI, SERP API, or wants to install Bright Data skills into their coding agent.
+description: Guide for using the Bright Data CLI (`brightdata` / `bdata`) to scrape websites, search the web, extract structured data with Bright Data's pre-built scrapers, manage proxy zones, and check account budget. Use this skill whenever the user wants to scrape a URL, search Google/Bing/Yandex, extract data from Amazon/LinkedIn/Instagram/TikTok/YouTube/Reddit or any other platform, check their Bright Data balance or zones, or do anything involving web data collection from the terminal. Also trigger when the user mentions brightdata, bdata, web scraping CLI, SERP API, or wants to install Bright Data skills into their coding agent.
 ---
 
 # Bright Data CLI
@@ -64,7 +64,7 @@ bdata config
 
 Read [references/commands.md](references/commands.md) for the full command reference with all flags, options, and examples for every command.
 
-Read [references/pipelines.md](references/pipelines.md) for the complete list of 40+ pipeline types (Amazon, LinkedIn, Instagram, TikTok, YouTube, Reddit, and more) with their specific parameters.
+Read [references/pipelines.md](references/pipelines.md) for how to find, inspect, and run Bright Data's pre-built scrapers (Amazon, LinkedIn, Instagram, TikTok, YouTube, Reddit, and over a thousand more sites).
 
 ## Quick Command Overview
 
@@ -74,9 +74,11 @@ Read [references/pipelines.md](references/pipelines.md) for the complete list of
 |---------|---------|
 | `bdata scrape <url>` | Scrape any URL as markdown, HTML, JSON, or screenshot |
 | `bdata search "<query>"` | Search Google/Bing/Yandex with structured results |
-| `bdata pipelines <type> [params]` | Extract structured data from 40+ platforms |
-| `bdata pipelines list` | List all 40+ available pipeline types |
-| `bdata status <job-id>` | Check async job status |
+| `bdata pipelines search <site or data type>` | Find a pre-built scraper and its `dataset_id` |
+| `bdata pipelines info <dataset_id> [method]` | Show a scraper's collection methods and input fields |
+| `bdata pipelines run <dataset_id> <method> [inputs]` | Run a scraper and get structured data |
+| `bdata pipelines status <snapshot_id>` | Check a scraper run started with `--async` |
+| `bdata pipelines results <snapshot_id>` | Get the records of a finished run |
 | `bdata zones` | List proxy zones |
 | `bdata budget` | View account balance and costs |
 | `bdata skill add` | Install AI agent skills |
@@ -109,9 +111,6 @@ bdata scrape https://amazon.com --country us
 
 # Save to file
 bdata scrape https://example.com -o page.md
-
-# Async mode for heavy pages
-bdata scrape https://example.com --async
 ```
 
 ### Searching
@@ -140,47 +139,44 @@ bdata search "open source tools" --json | jq -r '.organic[].link'
 
 ### Pipelines (Structured Data Extraction)
 
-Extract structured data from 40+ platforms. These trigger async jobs that poll until results are ready:
+Run any of Bright Data's pre-built scrapers. Find the scraper first, check its input fields, then run it. A run waits until the records are ready:
 
 ```bash
-# LinkedIn profile
-bdata pipelines linkedin_person_profile "https://linkedin.com/in/username"
+# 1. Find a scraper by site or data type (returns dataset_id and collection methods)
+bdata pipelines search amazon product
 
-# Amazon product
-bdata pipelines amazon_product "https://amazon.com/dp/B09V3KXJPB"
+# 2. See a scraper's methods, then one method's input fields and an example
+bdata pipelines info gd_l7q7dkf244hwjntr0
+bdata pipelines info gd_l7q7dkf244hwjntr0 collect_by_url
 
-# Instagram profile
-bdata pipelines instagram_profiles "https://instagram.com/username"
+# 3. Run it on a URL
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B"
 
-# Amazon search
-bdata pipelines amazon_product_search "laptop" "https://amazon.com"
-
-# YouTube comments (top 50)
-bdata pipelines youtube_comments "https://youtube.com/watch?v=..." 50
-
-# Google Maps reviews (last 7 days)
-bdata pipelines google_maps_reviews "https://maps.google.com/..." 7
+# Pass input fields as flags (names come from "pipelines info")
+bdata pipelines run gd_lwdb4vjm1ehb499uxs collect_by_url --keyword laptop --url https://www.amazon.com
 
 # Output as CSV
-bdata pipelines amazon_product "https://amazon.com/dp/..." --format csv -o product.csv
-
-# List all available pipeline types
-bdata pipelines list
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B" --format csv -o product.csv
 ```
+
+Old commands such as `bdata pipelines amazon_product <url>` and `bdata pipelines list` were removed in CLI 0.4.0. Always start with `bdata pipelines search`.
 
 ### Checking Status
 
-For async jobs (from `--async` scrapes or pipelines):
+For long runs, start the scraper with `--async`, then check it and fetch the records:
 
 ```bash
+# Start without waiting (prints a snapshot ID)
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B" --async
+
 # Quick status check
-bdata status <job-id>
+bdata pipelines status <snapshot_id>
 
-# Wait until complete
-bdata status <job-id> --wait
+# Wait until complete, with a custom timeout
+bdata pipelines status <snapshot_id> --wait --timeout 300
 
-# With custom timeout
-bdata status <job-id> --wait --timeout 300
+# Get the records
+bdata pipelines results <snapshot_id>
 ```
 
 ### Budget & Zones
@@ -259,7 +255,7 @@ bdata search "top open source projects" --json \
 bdata scrape https://docs.github.com | glow -
 
 # Amazon product data to CSV
-bdata pipelines amazon_product "https://amazon.com/dp/xxx" --format csv > product.csv
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B" --format csv > product.csv
 ```
 
 ## Environment Variables

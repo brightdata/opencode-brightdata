@@ -46,7 +46,7 @@ Don't over-interview. If the user says "build a scraper for Amazon product pages
 
 Before doing any custom work, check if Bright Data already has a scraper for this domain. This is the fastest, cheapest, and most reliable path.
 
-Read [references/supported-domains.md](references/supported-domains.md) for the curated list of common pre-built scrapers. But the curated list may not be complete — Bright Data supports 100+ domains and adds new scrapers regularly. If you don't see the target domain in the curated list, **query the live Dataset List API** to check:
+Read [references/supported-domains.md](references/supported-domains.md) for the curated list of common pre-built scrapers. But the curated list is only a small sample — Bright Data has pre-built scrapers for over a thousand sites and adds new ones regularly. If you don't see the target domain in the curated list, search the live catalog with `bdata pipelines search <site or data type>`, or **query the live Dataset List API**:
 
 ```bash
 curl -H "Authorization: Bearer $BRIGHTDATA_API_KEY" \
@@ -69,7 +69,7 @@ async with BrightDataClient() as client:
         print(result.data)  # Structured product data
 ```
 
-**REST API approach (shell/curl):**
+**REST API approach (shell/curl, with the `data-feeds` skill's script):**
 ```bash
 bash scripts/datasets.sh amazon_product "https://www.amazon.com/dp/B09V3KXJPB"
 ```

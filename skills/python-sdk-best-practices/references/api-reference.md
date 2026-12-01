@@ -36,7 +36,6 @@ client
 │   │   ├── .products(url)                   # Product details
 │   │   ├── .reviews(url)                    # Product reviews
 │   │   ├── .sellers(url)                    # Seller info
-│   │   ├── .products_search(keyword)        # Search by keyword
 │   │   ├── .products_trigger(url)           # Manual trigger -> ScrapeJob
 │   │   ├── .products_status(snapshot_id)    # Check status
 │   │   └── .products_fetch(snapshot_id)     # Fetch results
@@ -44,17 +43,12 @@ client
 │   │   ├── .profiles(url)                   # Profile data
 │   │   ├── .companies(url)                  # Company data
 │   │   ├── .posts(url)                      # Post data
-│   │   ├── .profiles_search(keyword, location)
-│   │   ├── .jobs_search(keyword, location)
-│   │   └── .companies_search(keyword)
+│   │   └── .jobs(url)                       # Job listing data
 │   ├── .instagram
 │   │   ├── .profiles(url)                   # Profile data
 │   │   ├── .posts(url)                      # Post data
 │   │   ├── .comments(url)                   # Post comments
-│   │   ├── .reels(url)                      # Reel data
-│   │   ├── .profiles_search(user_name)
-│   │   ├── .posts_search(url, num_of_posts, start_date, end_date)
-│   │   └── .reels_search(url, num_of_posts, start_date, end_date)
+│   │   └── .reels(url)                      # Reel data
 │   ├── .facebook
 │   │   ├── .posts_by_profile(url, num_of_posts)
 │   │   ├── .posts_by_group(url, num_of_posts)
@@ -64,10 +58,9 @@ client
 │   │   ├── .prompt(prompt)                  # Single prompt
 │   │   └── .prompts(prompts)               # Batch prompts (List[str])
 │   ├── .youtube
-│   │   ├── .profiles(url)
+│   │   ├── .channels(url)
 │   │   ├── .videos(url)
-│   │   ├── .comments(url)
-│   │   └── .videos_search(keyword, num_of_videos)
+│   │   └── .comments(url)
 │   ├── .tiktok
 │   │   └── .profiles(url)
 │   ├── .reddit
@@ -75,14 +68,16 @@ client
 │   ├── .perplexity
 │   └── .digikey
 ├── .search                                   # SearchService namespace
-│   ├── .google(query, location, language, device, num_results, mode)
-│   ├── .bing(query, location, language, num_results)
-│   ├── .yandex(query, location, language, num_results)
-│   ├── .amazon                              # Platform-specific SERP
-│   ├── .linkedin
-│   ├── .instagram
-│   ├── .tiktok
-│   └── .youtube
+│   ├── .google(query, location, language, device, num_results, zone, mode)
+│   ├── .bing(query, location, language, num_results, zone)
+│   ├── .yandex(query, location, language, num_results, zone)
+│   ├── .amazon.products(keyword, ...)       # Platform search by keyword or seed
+│   ├── .linkedin.profiles(first_name, last_name) / .jobs(keyword, location, ...) / .posts(url, ...)
+│   ├── .instagram.profiles(user_name) / .posts(url, num_of_posts, ...) / .reels(url, num_of_posts, ...)
+│   ├── .tiktok.profiles(search_url) / .posts_by_keyword(keyword, ...) / .posts_by_profile(url, ...)
+│   ├── .youtube.videos_by_keyword(keyword, num_of_posts, ...) / .channels_by_keyword(keyword)
+│   ├── .pinterest.profiles(keyword) / .posts_by_keyword(keyword, ...)
+│   └── .chatgpt.prompt(prompt, ...)
 ├── .datasets                                 # DatasetsClient
 │   ├── .<dataset_name>(filter, records_limit)  # Filter -> snapshot_id
 │   ├── .<dataset_name>.download(snapshot_id)    # Download results

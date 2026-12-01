@@ -1,6 +1,6 @@
 ---
 name: data-feeds
-description: Extract structured data from 40+ websites including Amazon, LinkedIn, Instagram, TikTok, Facebook, YouTube, and more. Uses Bright Data's Web Data APIs with automatic polling. Returns clean JSON with product details, profiles, reviews, posts, and comments.
+description: Extract structured data from Amazon, LinkedIn, Instagram, TikTok, Facebook, YouTube, and more, with built-in shortcuts for popular Bright Data scrapers and any other scraper by dataset ID. Uses Bright Data's Web Data APIs with automatic polling. Returns clean JSON with product details, profiles, reviews, posts, and comments.
 ---
 
 # Bright Data - Structured Data Feeds
@@ -19,7 +19,7 @@ export BRIGHTDATA_API_KEY="your-api-key"
 export BRIGHTDATA_POLLING_TIMEOUT=600  # Max seconds to wait (default: 600)
 ```
 
-Get your API key from [Bright Data Dashboard](https://brightdata.com/cp).
+Get your API key from your [Bright Data account settings](https://brightdata.com/cp/setting/users).
 
 ## Usage
 
@@ -111,7 +111,6 @@ bash scripts/datasets.sh <dataset_type> <url> [additional_params...]
 | Dataset | Command | Description |
 |---------|---------|-------------|
 | Apple App Store | `datasets.sh apple_app_store <url>` | iOS app data |
-| Reuters News | `datasets.sh reuter_news <url>` | News article content |
 | GitHub | `datasets.sh github_repository_file <url>` | Repository file data |
 | Yahoo Finance | `datasets.sh yahoo_finance_business <url>` | Stock and company data |
 | Zillow | `datasets.sh zillow_properties_listing <url>` | Property listing details |

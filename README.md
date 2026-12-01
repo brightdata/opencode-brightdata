@@ -1,6 +1,6 @@
 # opencode-brightdata
 
-OpenCode plugin for [Bright Data](https://brightdata.com) — gives your AI agent reliable web scraping, search, and structured data extraction from 40+ platforms via the [Bright Data CLI](https://github.com/brightdata/cli).
+OpenCode plugin for [Bright Data](https://brightdata.com) — gives your AI agent reliable web scraping, search, and structured data from 1,200+ sites via the [Bright Data CLI](https://github.com/brightdata/cli).
 
 **Free tier: 5,000 requests/month** across all commands - search, scrape, pipelines, and more. No credit card required.
 
@@ -83,9 +83,9 @@ This plugin registers Bright Data skills with OpenCode. Once installed, the agen
 
 - **Search** Google, Bing, and Yandex with structured JSON results
 - **Scrape** any webpage to clean markdown, HTML, JSON, or screenshots — with automatic bot bypass and CAPTCHA solving
-- **Pipelines** — extract structured data from 40+ platforms including Amazon, LinkedIn, Instagram, TikTok, YouTube, Reddit, and more
+- **Pipelines** — run any of 1,300+ pre-built scrapers for 1,200+ sites, including Amazon, LinkedIn, Instagram, TikTok, YouTube, and Reddit
 - **Build scrapers** — guided 6-phase workflow for creating production-ready scrapers
-- **MCP integration** — 60+ tools for scraping, search, e-commerce, social media, and browser automation
+- **MCP integration** — guidance for the Bright Data MCP server's 30 tools: search, page fetching, pre-built scrapers, company and people search, and browser automation
 - **Design mirroring** — replicate any website's visual design system
 - **Best practices** — auto-loaded API reference when writing Bright Data code
 - **Python SDK** — guidance for the `brightdata-sdk` package

@@ -21,7 +21,7 @@ You are not copying content or functionality. You're understanding the *design l
 ## Setup
 
 Requires:
-- `BRIGHTDATA_API_KEY` — from [brightdata.com/cp](https://brightdata.com/cp) → Account Settings
+- `BRIGHTDATA_API_KEY` — from your [Bright Data account settings](https://brightdata.com/cp/setting/users)
 - `BRIGHTDATA_UNLOCKER_ZONE` — create an Unlocker zone at brightdata.com/cp
 
 ```bash

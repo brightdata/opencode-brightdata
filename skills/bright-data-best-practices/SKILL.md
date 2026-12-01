@@ -185,7 +185,7 @@ See **[references/serp-api.md](references/serp-api.md)** for complete reference 
 
 ## Web Scraper API
 
-Pre-built scrapers for structured data extraction from 100+ platforms. No parsing logic needed.
+Pre-built scrapers for structured data extraction from over a thousand sites. No parsing logic needed.
 
 **Sync Endpoint:** `POST https://api.brightdata.com/datasets/v3/scrape`
 **Async Endpoint:** `POST https://api.brightdata.com/datasets/v3/trigger`

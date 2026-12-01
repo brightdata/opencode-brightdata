@@ -75,7 +75,6 @@ Scrape any URL using Bright Data's Web Unlocker. Handles CAPTCHAs, JavaScript re
 | `--country <code>` | ISO country code for geo-targeting (e.g. `us`, `de`, `jp`) |
 | `--zone <name>` | Web Unlocker zone name |
 | `--mobile` | Use a mobile user agent |
-| `--async` | Submit async, return a snapshot ID |
 | `-o, --output <path>` | Write output to file |
 | `--json` | Force JSON output |
 | `--pretty` | Pretty-print JSON output |
@@ -85,7 +84,6 @@ bdata scrape https://news.ycombinator.com
 bdata scrape https://example.com -f html
 bdata scrape https://amazon.com -f json --country us -o product.json
 bdata scrape https://example.com -f screenshot -o page.png
-bdata scrape https://example.com --async
 bdata scrape https://docs.github.com | glow -
 ```
 
@@ -122,48 +120,42 @@ bdata search "bright data pricing" --engine bing
 
 ---
 
-## `bdata pipelines <type> [params...] [options]`
+## `bdata pipelines <command>`
 
-Extract structured data from 40+ platforms. Triggers an async collection job, polls until ready, returns results.
+Run any of Bright Data's pre-built scrapers and get structured data. Find a scraper with `search`, check its input fields with `info`, then `run` it. The old type syntax (`bdata pipelines amazon_product <url>`, `bdata pipelines list`) was removed in CLI 0.4.0.
+
+| Command | Description |
+|---------|-------------|
+| `search <query...>` | Find a scraper by site or data type. `--limit <n>` (1-50, default 10) |
+| `info <dataset_id> [method]` | Show a scraper's collection methods, or one method's input fields and an example |
+| `run <dataset_id> <method> [inputs...]` | Run a scraper. Pass URLs, one `--<field> <value>` flag per input field, or `--input <json\|@file>` |
+| `status <snapshot_id>` | Check a run. `--wait` polls until done, `--timeout <seconds>` |
+| `results <snapshot_id>` | Get the records of a finished run. `--format <fmt>` |
+| `refresh` | Reload the scraper list now instead of waiting for the daily refresh |
+
+`run` flags:
 
 | Flag | Description |
 |------|-------------|
+| `--input <json\|@file>` | Input records as JSON, or `@path` to a JSON file |
+| `--limit-per-input <n>` | `discover_by_*` methods only: max records per input, 1-1000 (default `10`). Every record is billed |
+| `--async` | Print the snapshot ID instead of waiting |
 | `--format <fmt>` | `json` (default), `csv`, `ndjson`, `jsonl` |
-| `--timeout <seconds>` | Polling timeout (default: `600`) |
-| `-o, --output <path>` | Write output to file |
-| `--json` | Force JSON output |
-| `--pretty` | Pretty-print JSON output |
-
-```bash
-bdata pipelines list                                           # List all types
-bdata pipelines linkedin_person_profile "https://linkedin.com/in/username"
-bdata pipelines amazon_product "https://amazon.com/dp/B09V3KXJPB" --format csv -o product.csv
-bdata pipelines instagram_profiles "https://instagram.com/username"
-bdata pipelines amazon_product_search "laptop" "https://amazon.com"
-bdata pipelines google_maps_reviews "https://maps.google.com/..." 7
-bdata pipelines youtube_comments "https://youtube.com/watch?v=..." 50
-```
-
-See [pipelines.md](pipelines.md) for the full list of types and their parameters.
-
----
-
-## `bdata status <job-id>`
-
-Check status of an async snapshot job.
-
-| Flag | Description |
-|------|-------------|
-| `--wait` | Poll until the job completes |
-| `--timeout <seconds>` | Polling timeout (default: `600`) |
+| `--timeout <seconds>` | How long to wait (default `600`, or `BRIGHTDATA_POLLING_TIMEOUT`) |
 | `-o, --output <path>` | Write output to file |
 | `--json` / `--pretty` | JSON output |
 
 ```bash
-bdata status s_abc123xyz
-bdata status s_abc123xyz --wait --pretty
-bdata status s_abc123xyz --wait --timeout 300
+bdata pipelines search amazon product
+bdata pipelines info gd_l7q7dkf244hwjntr0 collect_by_url
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B" --format csv -o product.csv
+bdata pipelines run gd_lwdb4vjm1ehb499uxs collect_by_url --keyword laptop --url https://www.amazon.com
+bdata pipelines run gd_l7q7dkf244hwjntr0 collect_by_url "https://www.amazon.com/dp/B0CHWRXH8B" --async
+bdata pipelines status <snapshot_id> --wait --timeout 300
+bdata pipelines results <snapshot_id> --format csv -o product.csv
 ```
+
+See [pipelines.md](pipelines.md) for the full workflow.
 
 ---
 
@@ -258,7 +250,7 @@ Install Bright Data AI agent skills into coding agents (Claude Code, Cursor, Cop
 | `add <name>` | Install a specific skill directly |
 | `list` | List all available skills |
 
-Available skills: `search`, `scrape`, `data-feeds`, `bright-data-mcp`, `bright-data-best-practices`
+Run `bdata skill list` to see the skills you can install.
 
 ```bash
 bdata skill add              # Interactive

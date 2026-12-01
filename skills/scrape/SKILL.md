@@ -10,7 +10,7 @@ Scrape any webpage and get clean markdown content using Bright Data's Web Unlock
 ## Setup
 
 **1. Get your API Key:**
-Get a key from [Bright Data Dashboard](https://brightdata.com/cp).
+Get a key from your [Bright Data account settings](https://brightdata.com/cp/setting/users).
 
 **2. Create a Web Unlocker zone:**
 Create a zone at brightdata.com/cp by clicking "Add" (top-right), selecting "Unlocker zone".

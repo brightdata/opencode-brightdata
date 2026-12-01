@@ -279,11 +279,13 @@ System automatically adjusts based on success rates:
 Add `-debug-full` to proxy username to receive `x-brd-debug` response header containing: request ID, traffic metrics, billing status, destination IP, headers used, peer info, render status.
 
 ### Success Rate API
-Query domain-specific success rates for the past 7 days:
+Query a domain's success rate (the domain goes in the path):
 ```bash
-GET https://api.brightdata.com/unblocker/success_rate/?zone=YOUR_ZONE&domain=example.com
+GET https://api.brightdata.com/unblocker/success_rate/example.com
 Authorization: Bearer YOUR_API_KEY
 ```
+
+Returns the success rate as a fraction and the 90th-percentile response time in milliseconds, for example `{"example.com": 0.99, "time_p90": 2414}`.
 
 ---
 
