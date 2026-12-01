@@ -11,21 +11,28 @@ The plugin works with OpenCode 2 and with OpenCode 1.4 or later.
 **OpenCode 2**
 
 ```bash
-opencode plugin add @brightdata/opencode-brightdata
+opencode plugin add @brightdata/opencode-brightdata@latest
 ```
+
+The `@latest` tag keeps the plugin up to date: OpenCode checks for a new version on startup and every 24 hours and installs it. Without a tag, OpenCode stays on the version you first installed.
 
 Or add it to your `opencode.json` (or global `~/.config/opencode/opencode.json`):
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["@brightdata/opencode-brightdata"]
+  "plugins": ["@brightdata/opencode-brightdata@latest"]
 }
 ```
 
 **OpenCode 1.x**
 
-OpenCode 1 uses the `plugin` key instead:
+```bash
+# Adds the plugin to this project; add -g to install it for every project
+opencode plugin @brightdata/opencode-brightdata
+```
+
+Or add it to your `opencode.json`. OpenCode 1 uses the `plugin` key instead of `plugins`:
 
 ```json
 {
@@ -40,7 +47,7 @@ Then install the Bright Data CLI:
 # macOS / Linux
 curl -fsSL https://cli.brightdata.com/install.sh | bash
 
-# Or via npm (any platform)
+# Or via npm (any platform, requires Node.js 20+)
 npm install -g @brightdata/cli
 ```
 
@@ -52,13 +59,23 @@ On first use, the agent will prompt you to authenticate. You can also set up in 
 # Browser login (recommended)
 bdata login
 
+# SSH or headless machine: sign in with a device code instead
+bdata login --device
+
 # Or set an API key
 export BRIGHTDATA_API_KEY=your-api-key
 ```
 
-Get an API key at [brightdata.com](https://brightdata.com/cp).
+Get an API key in your [Bright Data account settings](https://brightdata.com/cp/setting/users).
 
-If `BRIGHTDATA_API_KEY` is set in your environment, the plugin automatically passes it to shell commands.
+If any of these variables are set in your environment, the plugin passes them to shell commands, so the CLI and skill scripts can use them:
+
+| Variable | Purpose |
+| --- | --- |
+| `BRIGHTDATA_API_KEY` | API key (skips `bdata login`) |
+| `BRIGHTDATA_UNLOCKER_ZONE` | Web Unlocker zone for scraping |
+| `BRIGHTDATA_SERP_ZONE` | SERP API zone for search |
+| `BRIGHTDATA_POLLING_TIMEOUT` | How long to wait for async jobs, in seconds (default 600) |
 
 ## What it does
 
@@ -72,8 +89,6 @@ This plugin registers Bright Data skills with OpenCode. Once installed, the agen
 - **Design mirroring** — replicate any website's visual design system
 - **Best practices** — auto-loaded API reference when writing Bright Data code
 - **Python SDK** — guidance for the `brightdata-sdk` package
-
-All output is written to a `.brightdata/` directory to avoid flooding context.
 
 ## Links
 
