@@ -9,7 +9,9 @@ Extract structured data from major websites with automatic parsing. No scraping 
 
 ## Setup
 
-### Environment Variables (Required)
+If `bdata login` has been run, there is nothing to set up. The scripts use the saved API key.
+
+Without the Bright Data CLI, set the API key. It overrides the saved login:
 ```bash
 export BRIGHTDATA_API_KEY="your-api-key"
 ```

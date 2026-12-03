@@ -264,7 +264,7 @@ These override stored configuration:
 
 | Variable | Purpose |
 |----------|---------|
-| `BRIGHTDATA_API_KEY` | API key (skips login entirely) |
+| `BRIGHTDATA_API_KEY` | API key. Does not select a zone: without a saved login, also set `BRIGHTDATA_UNLOCKER_ZONE` |
 | `BRIGHTDATA_UNLOCKER_ZONE` | Default Web Unlocker zone |
 | `BRIGHTDATA_SERP_ZONE` | Default SERP zone |
 | `BRIGHTDATA_POLLING_TIMEOUT` | Polling timeout in seconds |
@@ -274,7 +274,7 @@ These override stored configuration:
 | Error | Fix |
 |-------|-----|
 | CLI not found | Install with `npm i -g @brightdata/cli` or `curl -fsSL https://cli.brightdata.com/install.sh \| bash` |
-| "No Web Unlocker zone specified" | `bdata config set default_zone_unlocker <zone>` or re-run `bdata login` |
+| "No Web Unlocker zone specified" or "No zone specified" | `bdata login --api-key <key>` to create and save a zone, or `bdata config set default_zone_unlocker <zone>` |
 | "Invalid or expired API key" | `bdata login` |
 | "Access denied" | Check zone permissions in the Bright Data control panel |
 | "Rate limit exceeded" | Wait and retry, or use `--async` for large jobs |

@@ -20,7 +20,9 @@ You are not copying content or functionality. You're understanding the *design l
 
 ## Setup
 
-Requires:
+If `bdata login` has been run, there is nothing to set up. The scripts use the saved API key and Web Unlocker zone.
+
+Without the Bright Data CLI, set both environment variables. They override the saved login:
 - `BRIGHTDATA_API_KEY` — from your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata)
 - `BRIGHTDATA_UNLOCKER_ZONE` — create an Unlocker zone at brightdata.com/cp
 

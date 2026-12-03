@@ -9,17 +9,9 @@ if [ -z "$QUERY" ]; then
     exit 1
 fi
 
-if [ -z "${BRIGHTDATA_API_KEY:-}" ]; then
-    echo "Error: BRIGHTDATA_API_KEY is not set." >&2
-    echo "Get a key from https://brightdata.com/cp?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata" >&2
-    exit 1
-fi
-
-if [ -z "${BRIGHTDATA_UNLOCKER_ZONE:-}" ]; then
-    echo "Error: BRIGHTDATA_UNLOCKER_ZONE is not set." >&2
-    echo "Create a zone at brightdata.com/cp" >&2
-    exit 1
-fi
+. "$(dirname "${BASH_SOURCE[0]}")/auth.sh"
+bd_require_api_key
+bd_require_unlocker_zone
 
 # Build Google search URL with pagination
 START=$((CURSOR * 10))

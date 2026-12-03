@@ -82,13 +82,16 @@ Ask for their API key, then run:
 bdata login --api-key "<their-key>"
 ```
 
-Or set the environment variable:
+This saves the key and creates the required zones. Then retry the original command.
+
+If they want environment variables instead of a saved login, set the key and a Web Unlocker zone. The key alone fails with "No zone specified":
 
 ```bash
 export BRIGHTDATA_API_KEY="<their-key>"
+export BRIGHTDATA_UNLOCKER_ZONE="<their-zone>"
 ```
 
-Tell them to add this export to `~/.zshrc` or `~/.bashrc` for persistence, then retry the original command.
+Tell them to add these exports to `~/.zshrc` or `~/.bashrc` for persistence, then retry the original command.
 
 ## Troubleshooting
 
@@ -117,10 +120,10 @@ export PATH=~/.npm-global/bin:$PATH
 
 ### Zone errors
 
-If you get "No Web Unlocker zone specified":
+If you get "No Web Unlocker zone specified" or "No zone specified":
 
 ```bash
 bdata config set default_zone_unlocker <zone>
-# Or re-run login to auto-create zones:
+# Or re-run login to auto-create zones (add --api-key "$BRIGHTDATA_API_KEY" if that variable is set):
 bdata login
 ```

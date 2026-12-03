@@ -10,15 +10,9 @@ if [ -z "$URL" ]; then
     exit 1
 fi
 
-if [ -z "${BRIGHTDATA_API_KEY:-}" ]; then
-    echo "Error: BRIGHTDATA_API_KEY is not set." >&2
-    exit 1
-fi
-
-if [ -z "${BRIGHTDATA_UNLOCKER_ZONE:-}" ]; then
-    echo "Error: BRIGHTDATA_UNLOCKER_ZONE is not set." >&2
-    exit 1
-fi
+. "$(dirname "${BASH_SOURCE[0]}")/auth.sh"
+bd_require_api_key
+bd_require_unlocker_zone
 
 echo "Capturing screenshot of: $URL" >&2
 

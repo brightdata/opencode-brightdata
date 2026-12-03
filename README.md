@@ -67,8 +67,17 @@ bdata login
 # SSH or headless machine: sign in with a device code instead
 bdata login --device
 
-# Or set an API key
+# CI or other non-interactive setup: sign in with an API key
+bdata login --api-key your-api-key
+```
+
+Every option saves your credentials and creates the zones the CLI needs, so all skills work after one login.
+
+To use environment variables instead of a saved login, set an API key and a Web Unlocker zone. The API key alone doesn't select a zone, so search and scraping fail without one:
+
+```bash
 export BRIGHTDATA_API_KEY=your-api-key
+export BRIGHTDATA_UNLOCKER_ZONE=your-zone-name
 ```
 
 Get an API key in your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata).
@@ -77,8 +86,8 @@ If any of these variables are set in your environment, the plugin passes them to
 
 | Variable | Purpose |
 | --- | --- |
-| `BRIGHTDATA_API_KEY` | API key (skips `bdata login`) |
-| `BRIGHTDATA_UNLOCKER_ZONE` | Web Unlocker zone for scraping |
+| `BRIGHTDATA_API_KEY` | API key. Overrides the one saved by `bdata login` |
+| `BRIGHTDATA_UNLOCKER_ZONE` | Web Unlocker zone for scraping, and for search when no SERP API zone is set |
 | `BRIGHTDATA_SERP_ZONE` | SERP API zone for search |
 | `BRIGHTDATA_POLLING_TIMEOUT` | How long to wait for async jobs, in seconds (default 600) |
 
