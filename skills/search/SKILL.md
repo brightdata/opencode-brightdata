@@ -10,7 +10,7 @@ Search Google and get structured JSON results using Bright Data's SERP API.
 ## Setup
 
 **1. Get your API Key:**
-Get a key from your [Bright Data account settings](https://brightdata.com/cp/setting/users).
+Get a key from your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata).
 
 **2. Create a Web Unlocker zone:**
 Create a zone at brightdata.com/cp by clicking "Add" (top-right), selecting "Unlocker zone".

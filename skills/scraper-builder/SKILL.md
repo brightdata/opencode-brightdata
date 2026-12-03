@@ -689,7 +689,7 @@ Result: Async Playwright script with Browser API, infinite scroll handling, band
 
 ### API returns 401 Unauthorized
 **Cause:** Missing or invalid `BRIGHTDATA_API_KEY` environment variable.
-**Solution:** Verify the key is set: `echo $BRIGHTDATA_API_KEY`. Get a fresh key from `https://brightdata.com/cp/setting/users`.
+**Solution:** Verify the key is set: `echo $BRIGHTDATA_API_KEY`. Get a fresh key from `https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata`.
 
 ---
 

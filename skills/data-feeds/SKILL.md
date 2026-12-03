@@ -19,7 +19,7 @@ export BRIGHTDATA_API_KEY="your-api-key"
 export BRIGHTDATA_POLLING_TIMEOUT=600  # Max seconds to wait (default: 600)
 ```
 
-Get your API key from your [Bright Data account settings](https://brightdata.com/cp/setting/users).
+Get your API key from your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata).
 
 ## Usage
 

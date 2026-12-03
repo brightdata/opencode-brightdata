@@ -30,7 +30,7 @@ Bright Data Web Scraper API provides pre-built scrapers ("datasets") for 100+ po
 export BRIGHTDATA_API_KEY="your-api-key"
 ```
 
-Get your API key from: `https://brightdata.com/cp/setting/users`
+Get your API key from: `https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata`
 
 All requests use Bearer token authentication:
 ```
@@ -278,7 +278,7 @@ The Scraper Library contains pre-built scrapers organized by type:
 - Example: Amazon search → list of matching products
 
 ### Finding Dataset IDs
-1. Go to `https://brightdata.com/cp/datasets` (Scraper Library)
+1. Go to `https://brightdata.com/cp/datasets?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata` (Scraper Library)
 2. Select the platform and data type you need
 3. Each scraper has a unique `dataset_id` shown in the API reference
 

@@ -1,6 +1,11 @@
 # opencode-brightdata
 
-OpenCode plugin for [Bright Data](https://brightdata.com) — gives your AI agent reliable web scraping, search, and structured data from 1,200+ sites via the [Bright Data CLI](https://github.com/brightdata/cli).
+[![npm version](https://img.shields.io/npm/v/@brightdata/opencode-brightdata?style=flat-square)](https://www.npmjs.com/package/@brightdata/opencode-brightdata)
+[![npm downloads](https://img.shields.io/npm/dw/@brightdata/opencode-brightdata?style=flat-square)](https://www.npmjs.com/package/@brightdata/opencode-brightdata)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/brightdata/opencode-brightdata/blob/main/LICENSE)
+[![Powered by Bright Data](https://img.shields.io/badge/Powered%20by-Bright%20Data-3D7FFC?style=flat-square)](https://brightdata.com/?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata)
+
+OpenCode plugin for [Bright Data](https://brightdata.com/?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata) — gives your AI agent reliable web scraping, search, and structured data from 1,200+ sites via the [Bright Data CLI](https://github.com/brightdata/cli).
 
 **Free tier: 5,000 requests/month** across all commands - search, scrape, pipelines, and more. No credit card required.
 
@@ -66,7 +71,7 @@ bdata login --device
 export BRIGHTDATA_API_KEY=your-api-key
 ```
 
-Get an API key in your [Bright Data account settings](https://brightdata.com/cp/setting/users).
+Get an API key in your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata).
 
 If any of these variables are set in your environment, the plugin passes them to shell commands, so the CLI and skill scripts can use them:
 

@@ -4,7 +4,7 @@ Show the user these steps and let them run them. Do not edit their MCP configura
 
 ## Prerequisites
 
-A Bright Data account. Every account gets 5,000 free requests a month. For token-based setups, get an API key from your [Bright Data account settings](https://brightdata.com/cp/setting/users).
+A Bright Data account. Every account gets 5,000 free requests a month. For token-based setups, get an API key from your [Bright Data account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata).
 
 ## Hosted server (recommended)
 
@@ -115,7 +115,7 @@ https://mcp.brightdata.com/mcp?token=<YOUR_API_KEY>&tools=search_engine,web_fetc
 
 Ask the agent to search for something. It should call `search_engine` and return results. If it fails:
 
-- Check the API key in your [account settings](https://brightdata.com/cp/setting/users), or sign in again (`opencode mcp auth brightdata` in OpenCode).
+- Check the API key in your [account settings](https://brightdata.com/cp/setting/users?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata), or sign in again (`opencode mcp auth brightdata` in OpenCode).
 - Check the URL has no typos and the machine can reach `mcp.brightdata.com`.
 - On the local server, `spawn npx ENOENT` means Node.js is not installed or not on the PATH.
 
