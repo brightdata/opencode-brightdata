@@ -30,7 +30,7 @@
     "type": "git",
     "url": "https://github.com/brightdata/opencode-brightdata"
   },
-  "homepage": "https://brightdata.com/?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=opencode-brightdata",
+  "homepage": "https://brightdata.com/ai/opencode",
   "scripts": {
     "check": "tsc --noEmit"
   },
