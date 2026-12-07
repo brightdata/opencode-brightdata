@@ -95,14 +95,15 @@ If any of these variables are set in your environment, the plugin passes them to
 
 This plugin registers Bright Data skills with OpenCode. Once installed, the agent can:
 
-- **Search** Google, Bing, and Yandex with structured JSON results
-- **Scrape** any webpage to clean markdown, HTML, JSON, or screenshots — with automatic bot bypass and CAPTCHA solving
-- **Pipelines** — run any of 1,300+ pre-built scrapers for 1,200+ sites, including Amazon, LinkedIn, Instagram, TikTok, YouTube, and Reddit
-- **Build scrapers** — guided 6-phase workflow for creating production-ready scrapers
-- **MCP integration** — guidance for the Bright Data MCP server's 30 tools: search, page fetching, pre-built scrapers, company and people search, and browser automation
-- **Design mirroring** — replicate any website's visual design system
-- **Best practices** — auto-loaded API reference when writing Bright Data code
-- **Python SDK** — guidance for the `brightdata-sdk` package
+- **Onboarding**: install the CLI, log in, set the API key and route the agent to the right skill
+- **Search**: Google, Bing, Yandex and other search engine results as structured JSON
+- **Fetch**: one URL as markdown, HTML or a screenshot, even when the page blocks plain requests
+- **Scrape**: structured records from any site with thousands of pre-built scrapers, or a custom scraper built with Scraper Studio
+- **Instagram**: profiles, posts, reels and comments as JSON
+- **Browser**: run Playwright, Puppeteer or Selenium scripts on Bright Data cloud browsers
+- **Datasets**: ready-made datasets to download instead of scraping
+- **Billing**: balance, spend and cost per zone or product (read-only)
+- **CLI, SDK and MCP**: guidance for the `bdata` CLI, the Python and Node.js SDKs and the Bright Data MCP server
 
 ## Links
 
